@@ -1,4 +1,3 @@
-
 import streamlit as st
 import numpy as np
 import joblib
@@ -68,3 +67,39 @@ if st.button("진단 실행(Run Diagnosis)", type="primary"):
         feature_names = ['임신', '혈당', '혈압', '피부두께', '인슐린', 'BMI', '가족력', '나이']        
         input_df = pd.DataFrame(input_data, columns=feature_names)
         st.write(input_df)
+
+    st.markdown("---")
+    st.subheader("건강 수치 비교 (나 vs 평균)")
+
+    col1, col2, col3 = st.columns(3)
+    
+    # 1) 혈당 비교
+    with col1:
+        st.markdown("**🩸 혈당 (Glucose)**")
+        # 데이터프레임을 만들 때 '구분' 컬럼을 추가합니다.
+        df_glucose = pd.DataFrame({
+            "구분": ["나 (Me)", "평균 (Avg)"],
+            "수치": [glucose, 100]
+        })
+        # color="구분" -> '구분'이 다르면 색깔도 다르게 칠해라!
+        st.bar_chart(df_glucose, x="구분", y="수치", color="구분")
+    
+    # 2) 혈압 비교
+    with col2:
+        st.markdown("**💓 혈압 (BloodPressure)**")
+        df_bp = pd.DataFrame({
+            "구분": ["나 (Me)", "평균 (Avg)"],
+            "수치": [bp, 80]
+        })
+        st.bar_chart(df_bp, x="구분", y="수치", color="구분")
+
+    # 3) BMI 비교
+    with col3:
+        st.markdown("**⚖️ 체질량지수 (BMI)**")
+        df_bmi = pd.DataFrame({
+            "구분": ["나 (Me)", "평균 (Avg)"],
+            "수치": [bmi, 22.0]
+        })
+        st.bar_chart(df_bmi, x="구분", y="수치", color="구분")
+        
+    st.caption("※ 각 항목별로 '나의 수치'와 '평균 수치'를 비교해보세요.")
